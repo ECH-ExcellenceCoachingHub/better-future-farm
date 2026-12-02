@@ -1,26 +1,759 @@
 @import "tailwindcss";
 
+/* =========================================
+   1. BRAND DESIGN TOKENS
+========================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* Core backgrounds */
+  --background: #fcfdf9;
+  --foreground: #19251e;
+  --surface: #ffffff;
+  --surface-soft: #f5f8f1;
+  --surface-muted: #edf2e8;
+
+  /* Brand colors */
+  --brand-forest: #174b32;
+  --brand-forest-dark: #103923;
+  --brand-forest-deep: #0b2d20;
+  --brand-green: #2f754d;
+  --brand-fresh: #72b889;
+  --brand-sage: #dcebdd;
+
+  /* Accent colors */
+  --brand-gold: #c18a38;
+  --brand-gold-light: #e8bd70;
+  --brand-gold-soft: #fbf4e8;
+
+  /* Text colors */
+  --brand-charcoal: #19251e;
+  --text-primary: #24332a;
+  --text-secondary: #647268;
+  --text-muted: #87938a;
+  --text-inverse: #ffffff;
+
+  /* UI colors */
+  --primary: var(--brand-forest);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-sage);
+  --secondary-foreground: var(--brand-forest);
+  --muted: var(--surface-muted);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--brand-gold);
+  --accent-foreground: #ffffff;
+  --destructive: #c0392b;
+  --destructive-foreground: #ffffff;
+
+  --border: #e3e9df;
+  --border-strong: #cbd7c9;
+  --input: #ffffff;
+  --ring: var(--brand-green);
+
+  --popover: #ffffff;
+  --popover-foreground: var(--brand-charcoal);
+  --card: #ffffff;
+  --card-foreground: var(--brand-charcoal);
+
+  /* Typography */
+  --font-heading: var(--font-manrope), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgb(20 50 30 / 0.05);
+  --shadow-md:
+    0 4px 12px rgb(20 50 30 / 0.06),
+    0 1px 3px rgb(20 50 30 / 0.04);
+  --shadow-lg:
+    0 12px 30px rgb(20 50 30 / 0.08),
+    0 3px 8px rgb(20 50 30 / 0.04);
+  --shadow-xl:
+    0 24px 50px rgb(20 50 30 / 0.12);
+
+  /* Transitions */
+  --transition-fast: 180ms ease;
+  --transition-normal: 280ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Layout */
+  --container-width: 80rem;
 }
+
+/* =========================================
+   2. TAILWIND THEME
+========================================= */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+
+  --color-brand-forest: var(--brand-forest);
+  --color-brand-forest-dark: var(--brand-forest-dark);
+  --color-brand-forest-deep: var(--brand-forest-deep);
+  --color-brand-green: var(--brand-green);
+  --color-brand-fresh: var(--brand-fresh);
+  --color-brand-sage: var(--brand-sage);
+
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-light: var(--brand-gold-light);
+  --color-brand-gold-soft: var(--brand-gold-soft);
+
+  --color-brand-warm: var(--surface-soft);
+  --color-brand-warm-alt: var(--surface-muted);
+  --color-brand-charcoal: var(--brand-charcoal);
+
+  --font-sans: var(--font-body);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-heading);
+  --font-serif: var(--font-serif);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   3. GLOBAL RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  font-feature-settings: "rlig" 1, "calt" 1;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--brand-sage);
+  color: var(--brand-forest-deep);
+}
+
+/* =========================================
+   4. TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  color: var(--brand-charcoal);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+h3 {
+  font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin-top: 0;
+  color: var(--text-secondary);
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+.text-gradient {
+  background: linear-gradient(
+    110deg,
+    var(--brand-forest) 0%,
+    var(--brand-green) 55%,
+    var(--brand-gold) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--brand-fresh);
+  text-underline-offset: 4px;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--brand-green);
+}
+
+/* =========================================
+   5. LAYOUT SYSTEM
+========================================= */
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    padding-inline: 2.5rem;
+  }
+}
+
+.section {
+  padding-block: 4rem;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: 6.5rem;
+  }
+}
+
+.section-bg {
+  background: var(--surface-soft);
+}
+
+.section-white {
+  background: var(--surface);
+}
+
+.section-forest {
+  background: var(--brand-forest-deep);
+  color: var(--text-inverse);
+}
+
+.section-forest * {
+  color: inherit;
+}
+
+.section-forest a {
+  color: var(--text-inverse);
+}
+
+.section-forest a:hover {
+  color: var(--brand-gold-light);
+}
+
+.section-brand-forest {
+  background: var(--brand-forest);
+  color: var(--text-inverse);
+}
+
+.section-brand-forest * {
+  color: inherit;
+}
+
+.section-brand-forest a {
+  color: var(--text-inverse);
+}
+
+.section-brand-forest a:hover {
+  color: var(--brand-gold-light);
+}
+
+.section-header {
+  max-width: 52rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.section-header .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 1rem;
+  color: var(--brand-green);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section-header h2 {
+  margin-bottom: 1.25rem;
+  color: var(--brand-charcoal);
+}
+
+.section-header p {
+  max-width: 46rem;
+  margin: 0 auto;
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.8;
+}
+
+.section-forest .section-header h2 {
+  color: #ffffff;
+}
+
+.section-forest .section-header p {
+  color: rgb(255 255 255 / 0.76);
+}
+
+.section-forest .section-header .eyebrow {
+  color: var(--brand-gold-light);
+}
+
+@media (min-width: 1024px) {
+  .section-header {
+    margin-bottom: 4rem;
+  }
+}
+
+/* =========================================
+   6. PREMIUM CARDS
+========================================= */
+
+.premium-card {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+.premium-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--brand-fresh);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.card-content {
+  padding: 1.5rem;
+}
+
+.card-title {
+  margin-bottom: 0.625rem;
+  color: var(--brand-charcoal);
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.card-description {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   7. BUTTONS
+========================================= */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--brand-forest);
+  border-radius: var(--radius-full);
+  background: var(--brand-forest);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  background: var(--brand-forest-dark);
+  border-color: var(--brand-forest-dark);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgb(23 75 50 / 0.2);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--brand-forest);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-soft);
+  border-color: var(--brand-forest);
+}
+
+/* =========================================
+   8. LABELS AND BADGES
+========================================= */
+
+.badge-soft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--brand-sage);
+  border-radius: var(--radius-full);
+  background: var(--surface-soft);
+  color: var(--brand-forest);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-gold {
+  border-color: #f0dfbd;
+  background: var(--brand-gold-soft);
+  color: #95651e;
+}
+
+/* =========================================
+   9. BACKGROUNDS AND DECORATION
+========================================= */
+
+.bg-brand-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--brand-forest-deep) 0%,
+    var(--brand-forest) 60%,
+    #286343 100%
+  );
+}
+
+.bg-soft-gradient {
+  background: linear-gradient(
+    135deg,
+    #fcfdf9 0%,
+    #f1f6ed 100%
+  );
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(
+    135deg,
+    #fbf4e8 0%,
+    #f4e5c8 100%
+  );
+}
+
+.glass-effect {
+  background: rgb(255 255 255 / 0.85);
+  border: 1px solid rgb(255 255 255 / 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.elevation-1 {
+  box-shadow: var(--shadow-sm);
+}
+
+.elevation-2 {
+  box-shadow: var(--shadow-md);
+}
+
+.elevation-3 {
+  box-shadow: var(--shadow-lg);
+}
+
+.elevation-4 {
+  box-shadow: var(--shadow-xl);
+}
+
+/* =========================================
+   10. FORMS AND INPUTS
+========================================= */
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--brand-green);
+  outline-offset: 2px;
+}
+
+.input-premium {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: #ffffff;
+  color: var(--foreground);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.input-premium:focus {
+  outline: none;
+  border-color: var(--brand-green);
+  box-shadow: 0 0 0 3px rgb(47 117 77 / 0.12);
+}
+
+/* =========================================
+   11. NAVIGATION
+========================================= */
+
+.nav-link {
+  position: relative;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--brand-forest);
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  left: 0;
+  height: 2px;
+  background: var(--brand-green);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-normal);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* =========================================
+   12. IMAGE TREATMENTS
+========================================= */
+
+.image-overlay {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+.image-overlay::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(11 45 32 / 0.72) 0%,
+    transparent 65%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.image-hover {
+  overflow: hidden;
+}
+
+.image-hover img {
+  transition: transform 600ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.image-hover:hover img {
+  transform: scale(1.06);
+}
+
+/* =========================================
+   13. ANIMATIONS
+========================================= */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-fade-up {
+  animation: fade-up 700ms ease both;
+}
+
+.animate-fade-in {
+  animation: fade-in 600ms ease both;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* =========================================
+   14. SCROLLBAR
+========================================= */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-full);
+  background: var(--border-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-green);
+}
+
+/* =========================================
+   15. ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+  outline: 2px solid var(--brand-green);
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================
+   16. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 640px) {
+  .section {
+    padding-block: 3.5rem;
+  }
+
+  .section-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .container {
+    padding-inline: 1.125rem;
+  }
+
+  .premium-card:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   17. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
