@@ -16,7 +16,7 @@ export interface OrderDetails {
 }
 
 export function getWhatsAppNumber(): string {
-  return siteConfig.whatsapp || "250XXXXXXXXX";
+  return siteConfig.whatsapp || "07886111084";
 }
 
 export function formatOrderMessage(order: OrderDetails): string {

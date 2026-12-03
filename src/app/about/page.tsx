@@ -64,8 +64,8 @@ export default function AboutPage() {
 
           <div className="absolute inset-0 -z-10">
             <Image
-              src="https://picsum.photos/id/150/1600/700"
-              alt="Better Future Farm agricultural landscape"
+              src="/images/products/layer-hens.webp"
+              alt="Layer hens at Better Future Farm"
               fill
               priority
               sizes="100vw"
@@ -200,8 +200,8 @@ export default function AboutPage() {
                 <div className="relative h-[320px] overflow-hidden rounded-2xl shadow-xl sm:h-[420px] lg:h-[520px]">
 
                   <Image
-                    src="https://picsum.photos/id/160/900/1100"
-                    alt="Agricultural farm facilities"
+                    src="/images/products/chickens-farm.webp"
+                    alt="Chickens farm at Better Future Farm"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition-transform duration-700 hover:scale-105"

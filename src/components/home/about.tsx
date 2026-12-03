@@ -60,9 +60,9 @@ export function About() {
 
               {/* Main image */}
               <div className="relative h-[360px] sm:h-[460px] lg:h-[540px] overflow-hidden rounded-2xl lg:rounded-3xl shadow-2xl group">
-                <Image
-                  src="https://picsum.photos/id/110/1200/800"
-                  alt="Agricultural landscape representing Better Future Farm in Rwanda"
+                  <Image
+                    src="/images/products/fresh-eggs.webp"
+                    alt="Fresh farm eggs from Better Future Farm in Rwanda"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"

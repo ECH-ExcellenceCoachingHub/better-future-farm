@@ -4,8 +4,8 @@ export const siteConfig = {
   description:
     "Better Future Farm is a Rwandan agricultural enterprise specializing in poultry and pig farming, alongside crop production. We are committed to quality, innovation and sustainable agriculture.",
   location: "Rwanda",
-  phone: "",
-  whatsapp: "",
+  phone: "07886111084",
+  whatsapp: "07886111084",
   email: "",
   address: "",
   logo: "/logo/logo.svg",
@@ -14,7 +14,7 @@ export const siteConfig = {
     facebook: "",
     instagram: "",
     twitter: "",
-    whatsapp: "",
+    whatsapp: "07886111084",
   },
   navigation: [
     { name: "Home", href: "/" },

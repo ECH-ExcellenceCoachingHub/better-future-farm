@@ -5,13 +5,20 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Image from "next/image";
-import { ChevronRight, HelpCircle } from "lucide-react";
+import {
+  ChevronRight,
+  HelpCircle,
+  ArrowLeft,
+  ArrowRight,
+  X,
+  Search,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { addToCart } from "@/lib/cart";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { getProductOrderUrl } from "@/lib/whatsapp";
 import type { Product } from "@/types";
 
@@ -29,7 +36,6 @@ const orderSchema = z.object({
 type FormValues = z.infer<typeof orderSchema>;
 
 export function ProductDetail({ product }: { product: Product }) {
-  const [added, setAdded] = useState(false);
 
   const {
     register,
@@ -53,11 +59,24 @@ export function ProductDetail({ product }: { product: Product }) {
   const unit = product.unit || "unit";
   const unitLabel = quantity === 1 ? unit : unit + "s";
 
-  const onAddToCart = (data: z.infer<typeof orderSchema>) => {
-    addToCart(product, data.quantity);
-    setAdded(true);
-    toast.success(`${product.name} added to cart`);
-    setTimeout(() => setAdded(false), 2000);
+  const galleryImages = [product.image, ...(product.gallery || [])];
+  const [selectedImage, setSelectedImage] = useState<string>(product.image);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  const isActive = (src: string) => src === selectedImage;
+
+  const handleThumbnailClick = (src: string) => {
+    setSelectedImage(src);
+  };
+
+  const openLightbox = () => setLightboxOpen(true);
+
+  const currentIndex = galleryImages.indexOf(selectedImage);
+  const prevImage = () => {
+    setSelectedImage(galleryImages[(currentIndex - 1 + galleryImages.length) % galleryImages.length]);
+  };
+  const nextImage = () => {
+    setSelectedImage(galleryImages[(currentIndex + 1) % galleryImages.length]);
   };
 
   const onOrderWhatsApp = (data: z.infer<typeof orderSchema>) => {
@@ -72,15 +91,21 @@ export function ProductDetail({ product }: { product: Product }) {
     <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
       {/* Gallery */}
       <div className="lg:col-span-5 space-y-8">
-        <div className="relative h-[560px] rounded-xl overflow-hidden border border-border shadow-lg">
+        <div
+          className="relative h-[560px] rounded-xl overflow-hidden border border-border shadow-lg cursor-pointer group"
+          onClick={openLightbox}
+        >
           <Image
-            src={product.image}
+            src={selectedImage}
             alt={product.name}
             fill
-            className="object-cover"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, 50vw"
             priority
           />
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/20">
+            <Search className="size-6 text-white" />
+          </div>
           {product.availability && product.availability !== "in_stock" && (
             <span className="absolute top-4 right-4 px-3 py-1.5 rounded bg-brand-charcoal text-warm-white text-sm font-medium">
               {product.availability.replace("_", " ").toUpperCase()}
@@ -92,9 +117,21 @@ export function ProductDetail({ product }: { product: Product }) {
             {(product.gallery || []).slice(0, 3).map((img, i) => (
               <div
                 key={i}
-                className="aspect-square overflow-hidden rounded-lg border border-border cursor-pointer hover:border-brand-forest transition-colors"
+                onClick={() => handleThumbnailClick(img)}
+                className={`aspect-square overflow-hidden rounded-lg border cursor-pointer transition-all duration-200 ${
+                  isActive(img)
+                    ? "border-brand-forest ring-2 ring-brand-forest/50 shadow-[0_0_0_2px_rgba(34,78,53,0.2)]"
+                    : "border-border hover:border-brand-forest"
+                }`}
               >
-                <img src={img} alt={`${product.name} ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
+                <img
+                  src={img}
+                  alt={`${product.name} ${i + 1}`}
+                  className={`w-full h-full object-cover ${
+                    isActive(img) ? "opacity-70" : "opacity-100 hover:opacity-80"
+                  }`}
+                  loading="lazy"
+                />
               </div>
             ))}
           </div>
@@ -221,19 +258,10 @@ export function ProductDetail({ product }: { product: Product }) {
             />
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row gap-4">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleSubmit(onAddToCart)}
-              className="flex-1"
-              disabled={added}
-            >
-              {added ? "Added to Cart" : "Add to Cart"}
-            </Button>
+          <div className="pt-8">
             <Button
               type="submit"
-              className="flex-1 bg-brand-forest text-warm-white hover:bg-brand-fresh transition-colors"
+              className="w-full bg-brand-forest text-warm-white hover:bg-brand-fresh transition-colors py-3 text-lg"
             >
               Order via WhatsApp <ChevronRight className="size-4 ml-1" />
             </Button>
@@ -253,6 +281,61 @@ export function ProductDetail({ product }: { product: Product }) {
           </p>
         </div>
       </div>
+
+      {/* Image zoom lightbox */}
+      <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
+        <DialogContent
+          className="fixed inset-0 z-[100] w-screen h-[100dvh] max-w-none translate-x-0 translate-y-0 left-0 top-0 rounded-none border-0 bg-black/95 p-0 shadow-none flex flex-col items-center justify-center outline-none"
+        >
+          <button
+            onClick={() => setLightboxOpen(false)}
+            className="absolute top-4 right-4 z-40 size-10 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
+            aria-label="Close zoom"
+          >
+            <X className="size-5" />
+          </button>
+
+          {galleryImages.length > 1 && (
+            <button
+              onClick={prevImage}
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-40 size-11 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition-colors"
+              aria-label="Previous image"
+            >
+              <ArrowLeft className="size-5" />
+            </button>
+          )}
+
+          <div className="relative w-full max-w-4xl h-full max-h-[85vh] flex items-center justify-center px-4">
+            <Image
+              src={selectedImage}
+              alt={`${product.name} zoom`}
+              fill
+              className="object-contain"
+              sizes="100vw"
+            />
+          </div>
+
+          {galleryImages.length > 1 && (
+            <button
+              onClick={nextImage}
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-40 size-11 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition-colors"
+              aria-label="Next image"
+            >
+              <ArrowRight className="size-5" />
+            </button>
+          )}
+
+          <div className="absolute bottom-6 left-0 right-0 flex items-center justify-center gap-4 text-white/70 text-sm">
+            <span>{currentIndex + 1}</span>
+            <span>/</span>
+            <span>{galleryImages.length}</span>
+            <span className="h-px w-4 bg-white/30" />
+            <span className="flex items-center gap-1 text-xs">
+              <Search className="size-3.5" /> Click &amp; drag to pan
+            </span>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

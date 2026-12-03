@@ -9,9 +9,9 @@ export function SustainabilitySection() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-6 order-2 lg:order-1">
             <div className="relative h-[520px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
-              <Image
-                src="https://picsum.photos/id/130/1200/800"
-                alt="Sustainable farming at Better Future Farm"
+                <Image
+                  src="/images/products/maize.webp"
+                  alt="Sustainable farming at Better Future Farm"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"

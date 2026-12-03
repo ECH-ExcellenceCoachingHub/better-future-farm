@@ -3,30 +3,108 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Camera,
-  Clock3,
-  Globe,
-  Mail,
-  MapPin,
-  Phone,
-  Sprout,
-  Send,
-  MessageCircle,
-  ChevronRight,
-  Leaf,
-} from "lucide-react";
 import { siteConfig } from "@/config/site";
 
+// Custom SVG icons — no external icon package required
+function Icon({
+  name,
+  size = 20,
+  className = "",
+}: {
+  name: string;
+  size?: number;
+  className?: string;
+}) {
+  const common = {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    className,
+    "aria-hidden": true as const,
+  };
+
+  switch (name) {
+    case "sprout":
+      return (
+        <svg {...common}>
+          <path d="M12 22v-9" />
+          <path d="M12 13C12 6 5 5 3 5c0 7 3 10 9 10" />
+          <path d="M12 10c0-5 4-7 9-7 0 6-3 9-9 9" />
+        </svg>
+      );
+
+    case "facebook":
+      return (
+        <svg {...common} fill="currentColor" stroke="none">
+          <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.8-.1-1.7-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z" />
+        </svg>
+      );
+
+    case "instagram":
+      return (
+        <svg {...common}>
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" />
+        </svg>
+      );
+
+    case "twitter":
+      return (
+        <svg {...common} fill="currentColor" stroke="none">
+          <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.9 5.8 22H2.7l7.3-8.4L2.3 2h6.5l4.5 6.7L18.9 2zm-1.1 18h1.7L7.8 3.9H6z" />
+        </svg>
+      );
+
+    case "whatsapp":
+      return (
+        <svg {...common}>
+          <path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1 1 20.5 11.5Z" />
+          <path d="M9 8.5c.3-.5.6-.5.9-.5l.7 1.7-.7.9c.7 1.4 1.6 2.3 3 3l.9-.8 1.7.8c.1.3 0 .7-.3 1-.5.5-1.2.7-2 .5-2.4-.6-5.1-3.3-5.7-5.7-.2-.4.2-.9.5-.9Z" />
+        </svg>
+      );
+
+    case "location":
+      return (
+        <svg {...common}>
+          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </svg>
+      );
+
+    case "phone":
+      return (
+        <svg {...common}>
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z" />
+        </svg>
+      );
+
+    case "mail":
+      return (
+        <svg {...common}>
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </svg>
+      );
+
+    default:
+      return null;
+  }
+}
+
+// Website navigation
 const exploreLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Our Products", href: "/products" },
+  { label: "Products", href: "/products" },
   { label: "Gallery", href: "/gallery" },
   { label: "Sustainability", href: "/sustainability" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const farmingLinks = [
@@ -34,301 +112,191 @@ const farmingLinks = [
   { label: "Pig Farming", href: "/farming/pig-farming" },
   { label: "Crop Farming", href: "/farming/crop-farming" },
   { label: "Other Activities", href: "/farming/other-activities" },
-  { label: "Our Farming Approach", href: "/farming" },
 ];
 
+// Social media links
 const socialLinks = [
-  {
-    label: "Facebook",
-    href: siteConfig.social?.facebook,
-    icon: Globe,
-  },
-  {
-    label: "Instagram",
-    href: siteConfig.social?.instagram,
-    icon: Camera,
-  },
-  {
-    label: "Twitter",
-    href: siteConfig.social?.twitter,
-    icon: Send,
-  },
-  {
-    label: "WhatsApp",
-    href: siteConfig.social?.whatsapp,
-    icon: MessageCircle,
-  },
+  { href: siteConfig.social?.facebook, icon: "facebook", label: "Facebook" },
+  { href: siteConfig.social?.instagram, icon: "instagram", label: "Instagram" },
+  { href: siteConfig.social?.twitter, icon: "twitter", label: "X / Twitter" },
+  { href: siteConfig.social?.whatsapp, icon: "whatsapp", label: "WhatsApp" },
 ].filter((item) => item.href);
 
-function FooterHeading({ children }: { children: React.ReactNode }) {
-  return (
-    <h3 className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-white">
-      {children}
-    </h3>
-  );
-}
-
-function FooterLink({
-  href,
-  children,
-}: {
-  href: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <Link
-      href={href}
-      className="group flex w-fit items-center gap-2 text-sm text-white transition-colors duration-200 hover:text-[#B9D9B9]"
-    >
-      <ChevronRight
-        size={13}
-        className="text-white transition-transform duration-200 group-hover:translate-x-1"
-      />
-      <span>{children}</span>
-    </Link>
-  );
-}
-
 export function Footer() {
-  const [currentYear, setCurrentYear] = useState(2024);
+  const [year, setYear] = useState<number | null>(null);
 
   useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
+    setYear(new Date().getFullYear());
   }, []);
 
   return (
-    <footer className="relative overflow-hidden section-forest">
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full border border-white/[0.04]" />
-        <div className="absolute -right-20 -top-20 h-[340px] w-[340px] rounded-full border border-white/[0.04]" />
-        <div className="absolute -bottom-48 -left-32 h-[420px] w-[420px] rounded-full bg-[#2F754D]/10 blur-3xl" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(114,184,137,0.08),transparent_30%)]" />
-      </div>
+    <footer className="bg-brand-forest-deep text-white">
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        {/* CTA section */}
-        <div className="relative -top-1 pt-12 sm:pt-16">
-          <div className="relative overflow-hidden rounded-2xl section-brand-forest px-6 py-10 sm:px-10 lg:px-14 lg:py-12">
-            <div className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full border-[35px] border-white/[0.04]" />
-            <div className="pointer-events-none absolute -bottom-28 right-1/3 h-64 w-64 rounded-full bg-[#72B889]/10 blur-3xl" />
+      <div className="mx-auto max-w-7xl px-6 py-14 lg:px-8">
 
-            <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-              <div className="max-w-2xl">
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5">
-                  <Sprout size={14} className="text-white" />
-                  <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white">
-                    Better Agriculture. Better Future.
-                  </span>
-                </div>
+        {/* Main Footer */}
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1fr] lg:gap-12">
 
-                <h2 className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[42px]">
-                  Good food starts
-                  <br className="hidden sm:block" /> with better farming.
-                </h2>
-
-                <p className="mt-4 max-w-lg text-sm leading-7 text-white sm:text-base">
-                  Discover our farm products and connect with us for quality,
-                  reliable agricultural solutions.
-                </p>
-              </div>
-
-              <Link
-                href="/products"
-                className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-[#F8F8EF] px-7 py-4 text-sm font-bold text-[#174B32] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl"
-              >
-                Explore Our Products
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#174B32] text-white transition-transform duration-300 group-hover:rotate-45">
-                  <ArrowUpRight size={15} />
-                </span>
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Main footer */}
-        <div className="grid grid-cols-1 gap-12 pb-14 pt-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:pb-16 lg:pt-14">
           {/* Brand */}
-          <div className="lg:col-span-4">
+          <div>
             <Link href="/" className="inline-flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E8F2E8] text-[#174B32]">
-                <Sprout size={27} strokeWidth={1.8} />
+
+              <div className="relative flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-forest">
+                <Icon name="sprout" size={27} className="text-white" />
+
+                <span className="absolute -bottom-1 -right-1 size-3 rounded-full border-2 border-brand-forest-deep bg-brand-gold" />
               </div>
 
-              <div>
-                <span className="block text-xl font-extrabold tracking-tight text-white">
-                  {siteConfig.name || "Better Future Farm"}
+              <div className="leading-tight">
+                <span className="block text-lg font-bold tracking-tight text-white">
+                  Better Future
                 </span>
-                <span className="mt-0.5 block text-[9px] font-semibold uppercase tracking-[0.24em] text-white">
-                  Growing a better tomorrow
+
+                <span className="mt-0.5 block text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold">
+                  Farm
                 </span>
               </div>
+
             </Link>
 
-            <p className="mt-6 max-w-sm text-sm leading-7 text-white">
+            <p className="mt-5 max-w-sm text-sm leading-7 text-white/80">
               {siteConfig.description ||
-                "Committed to responsible farming, quality agricultural products, and building a better future through sustainable agriculture."}
+                "Better Future Farm is a Rwandan agricultural enterprise specializing in poultry and pig farming, alongside crop production. We are committed to quality, innovation and sustainable agriculture."}
             </p>
 
-            <div className="mt-7 flex items-center gap-3">
-              {socialLinks.map(({ label, href, icon: Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-[#0B2D20]"
-                >
-                  <Icon size={17} />
-                </a>
-              ))}
-            </div>
+            {socialLinks.length > 0 && (
+              <div className="mt-6 flex items-center gap-3">
+                {socialLinks.map(({ href, icon, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex size-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition-all duration-200 hover:border-brand-gold hover:bg-brand-gold hover:text-brand-forest-deep"
+                  >
+                    <Icon name={icon} size={18} />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Explore */}
-          <div className="lg:col-span-2">
-            <FooterHeading>Explore</FooterHeading>
-            <div className="flex flex-col gap-4">
+          <div>
+            <h3 className="!text-white mb-6 text-sm font-bold uppercase tracking-wider">
+              Explore
+              <span className="mt-3 block h-0.5 w-8 rounded-full bg-brand-gold" />
+            </h3>
+
+            <ul className="space-y-4">
               {exploreLinks.map((link) => (
-                <FooterLink key={link.href} href={link.href}>
-                  {link.label}
-                </FooterLink>
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-white/80 transition-colors duration-200 hover:text-brand-gold"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           {/* Farming */}
-          <div className="lg:col-span-2">
-            <FooterHeading>Our Farming</FooterHeading>
-            <div className="flex flex-col gap-4">
+          <div>
+            <h3 className="!text-white mb-6 text-sm font-bold uppercase tracking-wider">
+              Our Farming
+              <span className="mt-3 block h-0.5 w-8 rounded-full bg-brand-gold" />
+            </h3>
+
+            <ul className="space-y-4">
               {farmingLinks.map((link) => (
-                <FooterLink key={link.href} href={link.href}>
-                  {link.label}
-                </FooterLink>
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-white/80 transition-colors duration-200 hover:text-brand-gold"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           {/* Contact */}
-          <div className="lg:col-span-4">
-            <FooterHeading>Get In Touch</FooterHeading>
+          <div>
+            <h3 className="!text-white mb-6 text-sm font-bold uppercase tracking-wider">
+              Contact Us
+              <span className="mt-3 block h-0.5 w-8 rounded-full bg-brand-gold" />
+            </h3>
 
-            <p className="mb-6 max-w-sm text-sm leading-6 text-white">
-              Have a question, want to place an order, or explore a partnership?
-              We would love to hear from you.
-            </p>
+            <div className="space-y-5 text-sm text-white/80">
 
-            <div className="space-y-5">
               {siteConfig.address && (
                 <div className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.07] text-white">
-                    <MapPin size={17} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-white/60">
-                      Our Location
-                    </p>
-                    <p className="mt-1 text-sm leading-6 text-white">
-                      {siteConfig.address}
-                    </p>
-                  </div>
+                  <Icon
+                    name="location"
+                    size={18}
+                    className="mt-0.5 shrink-0 text-brand-gold"
+                  />
+                  <span className="leading-6">{siteConfig.address}</span>
                 </div>
               )}
 
-              {siteConfig.phone && (
-                <a
-                  href={`tel:${siteConfig.phone}`}
-                  className="group flex items-center gap-3"
-                >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.07] text-white transition-colors group-hover:bg-white group-hover:text-[#0B2D20]">
-                    <Phone size={16} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-white/60">
-                      Call Us
-                    </p>
-                    <p className="mt-1 text-sm text-white transition-colors group-hover:text-white">
-                      {siteConfig.phone}
-                    </p>
-                  </div>
-                </a>
-              )}
+              <a
+                href={`tel:${siteConfig.phone || "07886111084"}`}
+                className="flex items-center gap-3 transition-colors hover:text-brand-gold"
+              >
+                <Icon name="phone" size={18} className="shrink-0 text-brand-gold" />
+                <span>{siteConfig.phone || "07886111084"}</span>
+              </a>
 
-              {siteConfig.email && (
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="group flex items-center gap-3"
-                >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.07] text-white transition-colors group-hover:bg-white group-hover:text-[#0B2D20]">
-                    <Mail size={16} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-white/60">
-                      Email Us
-                    </p>
-                    <p className="mt-1 break-all text-sm text-white transition-colors group-hover:text-white">
-                      {siteConfig.email}
-                    </p>
-                  </div>
-                </a>
-              )}
+              <a
+                href={`mailto:${siteConfig.email || "bemelyse@gmail.com"}`}
+                className="flex items-start gap-3 transition-colors hover:text-brand-gold"
+              >
+                <Icon
+                  name="mail"
+                  size={18}
+                  className="mt-0.5 shrink-0 text-brand-gold"
+                />
+                <span className="break-all">
+                  {siteConfig.email || "bemelyse@gmail.com"}
+                </span>
+              </a>
 
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.07] text-white">
-                  <Clock3 size={16} />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-white/60">
-                    Working Hours
-                  </p>
-                  <p className="mt-1 text-sm text-white">
-                    Monday – Saturday, 8:00 AM – 5:00 PM
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
+
         </div>
 
-        {/* Brand statement */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-7 sm:flex-row">
-          <div className="flex items-center gap-2 text-sm text-white">
-            <Leaf size={15} className="text-white" />
-            <span>Growing responsibly. Feeding communities.</span>
-          </div>
+        {/* Bottom Bar */}
+        <div className="mt-14 flex flex-col gap-5 border-t border-white/15 pt-7 sm:flex-row sm:items-center sm:justify-between">
 
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#B9D9B9]"
-          >
-            Let's work together
-            <ArrowRight size={15} />
-          </Link>
-        </div>
-
-        {/* Bottom bar */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-xs text-white/60 sm:flex-row">
-          <p>
-            © {currentYear} {siteConfig.name || "Better Future Farm"}. All
-            rights reserved.
+          <p className="text-xs leading-6 text-white/60">
+            © {year}{" "}
+            {siteConfig.name || "Better Future Farm"}. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs text-white/70">
             <Link
               href="/privacy"
-              className="transition-colors hover:text-white"
+              className="transition-colors hover:text-brand-gold"
             >
               Privacy Policy
             </Link>
+
             <Link
               href="/terms"
-              className="transition-colors hover:text-white"
+              className="transition-colors hover:text-brand-gold"
             >
               Terms & Conditions
             </Link>
           </div>
+
         </div>
+
       </div>
     </footer>
   );

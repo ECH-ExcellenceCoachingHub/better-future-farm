@@ -44,6 +44,13 @@ export const metadata: Metadata = {
     "agriculture Rwanda",
   ],
   authors: [{ name: "Better Future Farm" }],
+  icons: [
+    {
+      rel: "icon",
+      type: "image/x-icon",
+      url: "/favicon.ico",
+    },
+  ],
   openGraph: {
     siteName: "Better Future Farm",
     title: "Better Future Farm - Growing Agriculture. Raising a Better Future.",
@@ -63,6 +70,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${manrope.variable} ${inter.variable} ${serif.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <head>
         <script

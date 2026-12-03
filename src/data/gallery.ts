@@ -1,81 +1,172 @@
+
 import type { GalleryImage } from "@/types";
 
-function unsplash(id: string, w = 1000, h = 750) {
-  return `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format`;
-}
+const image = (filename: string) =>
+  `/images/gallery/${filename}`;
 
 export const galleryImages: GalleryImage[] = [
+  // =========================
+  // POULTRY FARMING
+  // =========================
   {
     id: "gallery-1",
     title: "Layer Hens",
     category: "Poultry",
-    image: unsplash("1603498484791-5b5e9b4e8b9a"),
-    alt: "Layer hens in a poultry house at Better Future Farm, Rwanda",
-    description: "Healthy layer hens producing fresh eggs.",
+    image: image("layer-hens.webp"),
+    alt: "Healthy layer hens inside a poultry house",
+    description: "Healthy layer hens raised for fresh egg production.",
   },
   {
     id: "gallery-2",
     title: "Broiler Chickens",
     category: "Poultry",
-    image: unsplash("1616335264103-7c3b8b7b4b5b"),
-    alt: "Broiler chickens at Better Future Farm",
-    description: "Fast-growing broiler chickens for meat production.",
+    image: image("broiler-chickens.webp"),
+    alt: "Broiler chickens raised on the farm",
+    description: "Quality broiler chickens raised for meat production.",
   },
   {
     id: "gallery-3",
-    title: "Fresh Eggs",
+    title: "Fresh Farm Eggs",
     category: "Poultry",
-    image: unsplash("1585238342111-9e3a1e8b1d8c"),
-    alt: "Fresh farm eggs from Better Future Farm",
-    description: "Fresh eggs collected from our layer houses.",
+    image: image("fresh-eggs.webp"),
+    alt: "Fresh eggs collected from layer hens",
+    description: "Fresh eggs carefully collected and prepared for customers.",
   },
   {
     id: "gallery-4",
-    title: "Live Pigs",
-    category: "Pig Farming",
-    image: unsplash("1546106705-b84c814cffde"),
-    alt: "Live pigs at Better Future Farm",
-    description: "Healthy live pigs raised responsibly.",
+    title: "Young Chicks",
+    category: "Poultry",
+    image: image("young-chicks.webp"),
+    alt: "Young chicks in a clean brooding area",
+    description: "Young chicks receiving proper care and attention.",
   },
   {
     id: "gallery-5",
-    title: "Piglets",
-    category: "Pig Farming",
-    image: unsplash("1516467508483-a7212febe31a"),
-    alt: "Piglets at Better Future Farm",
-    description: "Young piglets from our breeding programme.",
+    title: "Free-Range Chickens",
+    category: "Poultry",
+    image: image("free-range-chickens.webp"),
+    alt: "Healthy free-range chickens",
+    description: "Farm-raised chickens in a suitable outdoor environment.",
   },
   {
     id: "gallery-6",
-    title: "Breeding Stock",
-    category: "Pig Farming",
-    image: unsplash("1558449709-e11389d0a7c1"),
-    alt: "Breeding pigs at Better Future Farm",
-    description: "Quality breeding pigs for Rwandan farmers.",
+    title: "Poultry Management",
+    category: "Poultry",
+    image: image("poultry-management.webp"),
+    alt: "Poultry farm management and daily care",
+    description: "Daily poultry care, feeding and flock management.",
   },
+
+  // =========================
+  // PIG FARMING
+  // =========================
   {
     id: "gallery-7",
-    title: "Crop Fields",
-    category: "Crop Farming",
-    image: unsplash("1500937386664-56d1dfef3854"),
-    alt: "Crop fields at Better Future Farm",
-    description: "Sustainable crop production on our farm.",
+    title: "Healthy Piglets",
+    category: "Pig Farming",
+    image: image("piglets.webp"),
+    alt: "Healthy young piglets on the farm",
+    description: "Young piglets raised under proper farm management.",
   },
   {
     id: "gallery-8",
-    title: "Farm Facilities",
-    category: "Farm Facilities",
-    image: unsplash("1523050854058-8df90110c9f1"),
-    alt: "Farm facilities at Better Future Farm",
-    description: "Modern farm facilities supporting our operations.",
+    title: "Mature Pigs",
+    category: "Pig Farming",
+    image: image("mature-pigs.webp"),
+    alt: "Mature pigs raised on the farm",
+    description: "Healthy pigs raised for commercial production.",
   },
   {
     id: "gallery-9",
-    title: "Farm Activities",
+    title: "Breeding Sows",
+    category: "Pig Farming",
+    image: image("breeding-sows.webp"),
+    alt: "Female breeding pigs on the farm",
+    description: "Breeding sows supporting sustainable pig production.",
+  },
+  {
+    id: "gallery-10",
+    title: "Breeding Boars",
+    category: "Pig Farming",
+    image: image("breeding-boars.webp"),
+    alt: "Male breeding pigs",
+    description: "Quality breeding stock for pig farming.",
+  },
+  {
+    id: "gallery-11",
+    title: "Pig Housing",
+    category: "Pig Farming",
+    image: image("pig-housing.webp"),
+    alt: "Clean and well-maintained pig housing",
+    description: "Pig housing designed to support animal welfare.",
+  },
+  {
+    id: "gallery-12",
+    title: "Pig Feeding",
+    category: "Pig Farming",
+    image: image("pig-feeding.webp"),
+    alt: "Pigs receiving their daily feed",
+    description: "Proper feeding and nutrition for healthy pig growth.",
+  },
+
+  // =========================
+  // CROP FARMING
+  // =========================
+  {
+    id: "gallery-13",
+    title: "Maize Production",
+    category: "Crop Farming",
+    image: image("maize-field.webp"),
+    alt: "Green maize growing in an agricultural field",
+    description: "Maize cultivation and crop production.",
+  },
+  {
+    id: "gallery-14",
+    title: "Vegetable Farming",
+    category: "Crop Farming",
+    image: image("vegetable-farming.webp"),
+    alt: "Healthy vegetables growing on a farm",
+    description: "Fresh vegetable production for local markets.",
+  },
+  {
+    id: "gallery-15",
+    title: "Farm Harvest",
+    category: "Crop Farming",
+    image: image("crop-harvest.webp"),
+    alt: "Harvested agricultural produce",
+    description: "Harvesting quality agricultural produce.",
+  },
+
+  // =========================
+  // FARM FACILITIES
+  // =========================
+  {
+    id: "gallery-16",
+    title: "Farm Facilities",
+    category: "Farm Facilities",
+    image: image("farm-facilities.webp"),
+    alt: "Agricultural farm buildings and facilities",
+    description: "Farm infrastructure supporting daily operations.",
+  },
+  {
+    id: "gallery-17",
+    title: "Animal Housing",
+    category: "Farm Facilities",
+    image: image("animal-housing.webp"),
+    alt: "Farm animal housing facilities",
+    description: "Proper housing facilities for livestock.",
+  },
+
+  // =========================
+  // GENERAL FARM ACTIVITIES
+  // =========================
+  {
+    id: "gallery-18",
+    title: "Farm Team at Work",
     category: "General Activities",
-    image: unsplash("1500530855697-b586d89ba3ee"),
-    alt: "Farm team at work at Better Future Farm",
-    description: "Our team working across the farm.",
+    image: image("farm-team.webp"),
+    alt: "Farm workers carrying out daily agricultural activities",
+    description: "Our team working together to maintain farm operations.",
   },
 ];
 

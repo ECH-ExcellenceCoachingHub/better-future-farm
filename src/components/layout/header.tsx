@@ -12,7 +12,6 @@ import {
   Mail,
   MapPin,
   ChevronDown,
-  ShoppingCart,
   ArrowRight,
   Leaf,
   Sprout,
@@ -30,7 +29,6 @@ import {
 
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
-import { cartItemCount } from "@/lib/cart";
 
 // ==========================================
 // NAVIGATION CONFIGURATION
@@ -70,25 +68,7 @@ export function Header() {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const [cartCount, setCartCount] = useState(0);
   const [scrolled, setScrolled] = useState(false);
-
-  // Update shopping cart count
-  useEffect(() => {
-    const updateCart = () => setCartCount(cartItemCount());
-
-    updateCart();
-
-    window.addEventListener("storage", updateCart);
-    window.addEventListener("focus", updateCart);
-    window.addEventListener("cart:change", updateCart);
-
-    return () => {
-      window.removeEventListener("storage", updateCart);
-      window.removeEventListener("focus", updateCart);
-      window.removeEventListener("cart:change", updateCart);
-    };
-  }, []);
 
   // Detect page scroll
   useEffect(() => {
@@ -279,19 +259,6 @@ export function Header() {
 
             <div className="hidden xl:flex items-center gap-3 shrink-0">
 
-              {/* Cart */}
-              <Link
-                href="/cart"
-                aria-label={`Shopping cart with ${cartCount} items`}
-                className="relative flex size-11 items-center justify-center rounded-full border border-border text-brand-forest transition-all hover:bg-brand-sage/40 hover:border-brand-green"
-              >
-                <ShoppingCart className="size-[18px]" />
-
-                <span className="absolute -right-1 -top-1 flex size-[19px] items-center justify-center rounded-full bg-brand-gold text-[10px] font-extrabold text-white ring-2 ring-white">
-                  {cartCount > 99 ? "99+" : cartCount}
-                </span>
-              </Link>
-
               {/* Order CTA */}
               <Button
                 asChild
@@ -307,20 +274,6 @@ export function Header() {
             {/* MOBILE AND TABLET ACTIONS */}
 
             <div className="flex xl:hidden items-center gap-2">
-
-              <Link
-                href="/cart"
-                aria-label={`Shopping cart with ${cartCount} items`}
-                className="relative flex size-10 items-center justify-center rounded-full border border-border text-brand-forest"
-              >
-                <ShoppingCart className="size-[18px]" />
-
-                {cartCount > 0 && (
-                  <span className="absolute -right-1 -top-1 flex size-[18px] items-center justify-center rounded-full bg-brand-gold text-[10px] font-bold text-white">
-                    {cartCount > 99 ? "99+" : cartCount}
-                  </span>
-                )}
-              </Link>
 
               <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
                 <SheetTrigger asChild>

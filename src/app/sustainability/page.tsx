@@ -70,8 +70,8 @@ export default function SustainabilityPage() {
 
           <div className="absolute inset-0 -z-10">
             <Image
-              src="https://picsum.photos/id/170/1600/900"
-              alt="Agricultural landscape representing sustainable farming"
+              src="/images/products/maize.webp"
+              alt="Maize crop at Better Future Farm"
               fill
               priority
               sizes="100vw"
@@ -177,8 +177,8 @@ export default function SustainabilityPage() {
                 <div className="relative h-[320px] overflow-hidden rounded-2xl shadow-xl sm:h-[420px] lg:h-[520px]">
 
                   <Image
-                    src="https://picsum.photos/id/180/900/1100"
-                    alt="Responsible agricultural farming practices"
+                    src="/images/products/organic-compost.webp"
+                    alt="Organic compost for sustainable farming"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition-transform duration-700 hover:scale-105"
